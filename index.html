@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amira Hussein — Software Test Engineer</title>
+<meta name="description" content="Software test engineer in Cairo. UI automation with Selenium and Java, API testing with Postman, and manual test design. Selected work on ParaBank, restful-booker and Guru99 Bank.">
+<meta name="author" content="Amira Hussein">
+<meta name="theme-color" content="#fbfaf7">
+
+<!-- Sharing card. After you deploy, replace the two URLs below with the full address
+     of your site, e.g. https://yourname.github.io/portfolio/ and .../og.png -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Amira Hussein — Software Test Engineer">
+<meta property="og:description" content="UI automation in Selenium and Java, API testing with Postman, and manual test design. Three projects, with the defects each one found.">
+<meta property="og:url" content="./">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5f52'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial,sans-serif' font-size='15' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="site-head">
+  <a class="brand" href="#top">Amira Hussein</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="eyebrow">Software Test Engineer · Cairo, Egypt</p>
+    <h1>I find what breaks before your users do.</h1>
+    <p class="lede">I automate web UI tests with Selenium and Java, test APIs with Postman, and write manual test cases precise enough that a developer can reproduce a bug from them without asking me a question.</p>
+    <p class="hero-links">
+      <a class="btn" href="mailto:amirahussein156@gmail.com">Email me</a>
+      <a class="btn btn-quiet" href="#work">See the work</a>
+    </p>
+    <ul class="stat-strip">
+      <li><b>18</b><span>UI tests running</span></li>
+      <li><b>64</b><span>API assertions</span></li>
+      <li><b>18</b><span>defects documented</span></li>
+    </ul>
+  </section>
+
+  <section id="work" class="work">
+    <h2 class="section-title">Selected work</h2>
+
+    <article class="project">
+      <div class="project-head">
+        <p class="kicker">01 · UI automation</p>
+        <h3>ParaBank test suite, rebuilt</h3>
+        <p class="stack">Java 21 · Selenium 4 · TestNG · Maven · GitHub Actions</p>
+      </div>
+
+      <div class="block">
+        <h4>The problem</h4>
+        <p>The repository looked finished. It wasn't: <code>mvn test</code> ended in <em>BUILD SUCCESS</em> with <em>Tests run: 0</em>, and the report committed to the repo showed two failures. A green build that never runs a test is worse than a red one, because nobody looks at it again.</p>
+      </div>
+
+      <div class="block">
+        <h4>What I did</h4>
+        <ul class="ticks">
+          <li>Fixed the Maven and TestNG wiring so the build actually executes the suite instead of passing on an empty run.</li>
+          <li>Built a page-object layer — seven page objects and a shared <code>BasePage</code> — so locators and page steps live in one place each.</li>
+          <li>Replaced fixed sleeps with explicit waits, and generated test data per run so repeated runs are not tripping over leftover records.</li>
+          <li>Wired an ExtentReports listener to the real test outcome, so the report says what happened in this run rather than what the last run left behind.</li>
+          <li>Added a GitHub Actions workflow that runs the suite headless on every push.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4>Outcome</h4>
+        <ul class="metrics">
+          <li><b>18</b><span>tests, 6 classes</span></li>
+          <li><b>52–58s</b><span>full suite, per run</span></li>
+          <li><b>6</b><span>areas covered</span></li>
+        </ul>
+        <p>Login, registration, accounts overview, transfers, bill pay and transaction search. Green on repeated runs, with the HTML report written to <code>target/reports/</code> on every execution.</p>
+      </div>
+
+      <div class="block">
+        <h4>Defects found in the application under test</h4>
+        <ol class="defects">
+          <li>A transfer submitted with an empty amount returns the application's internal error page, instead of the field-level validation message that already exists in the markup.</li>
+          <li>After logging out, a request for <code>overview.htm</code> serves an error page instead of redirecting to the login screen.</li>
+          <li>Registration posted with the required fields empty returns the error page instead of validation on the fields.</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4>Tools</h4>
+        <ul class="chips">
+          <li>Java 21</li><li>Selenium 4</li><li>TestNG</li><li>Maven</li><li>ExtentReports</li><li>GitHub Actions</li><li>Git</li>
+        </ul>
+      </div>
+
+      <!-- REPOSITORY LINK: paste the URL into href and delete the word hidden. -->
+      <p class="repo"><a href="#" hidden>Repository on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <p class="kicker">02 · API testing</p>
+        <h3>restful-booker API suite</h3>
+        <p class="stack">Postman · Newman · JavaScript assertions</p>
+      </div>
+
+      <div class="block">
+        <h4>The problem</h4>
+        <p>restful-booker is a demo booking API with documented endpoints and no regression suite of its own. Every change to it has to be re-checked by hand, and the interesting failures are not the ones a status code catches.</p>
+      </div>
+
+      <div class="block">
+        <h4>What I did</h4>
+        <ul class="ticks">
+          <li>Wrote 21 requests in three folders — authentication, the booking lifecycle, and negative cases — with 64 assertions, three to six per request, checking response bodies and headers rather than status codes alone.</li>
+          <li>Chained the run through variables: the auth token and the created <code>bookingId</code> are saved by the request that gets them and reused by every request after, so no id is hardcoded.</li>
+          <li>Added a collection-level guard that stops the run with a clear message when no environment is selected, so a run cannot quietly pass against nothing.</li>
+          <li>Packaged it so the report regenerates from the command line: an environment file of 13 variables with the password stored as a secret, and <code>npm test</code> running Newman with the htmlextra reporter.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4>Outcome</h4>
+        <ul class="metrics">
+          <li><b>21</b><span>requests</span></li>
+          <li><b>64</b><span>assertions, 0 failed</span></li>
+          <li><b>2.7s</b><span>full run, 94 ms average</span></li>
+        </ul>
+        <p>The HTML report is generated by Newman from the run itself, not written by hand.</p>
+      </div>
+
+      <div class="block">
+        <h4>Defects found in the API</h4>
+        <ol class="defects">
+          <li><code>POST /booking</code> with required fields missing returns <b>500</b> instead of <b>400</b>.</li>
+          <li>The <code>checkin</code> filter returns an empty list for a booking that exists on exactly that date. Filtering by <code>checkout</code> and by name works, so the defect is isolated to one parameter.</li>
+          <li>Requesting <code>Accept: application/xml</code> returns a correct XML body but sends it as <code>Content-Type: text/html</code>.</li>
+        </ol>
+        <p class="note">Each defect is pinned by a test that asserts the current behaviour on purpose: the suite stays green today, and those tests fail loudly the day the API is fixed.</p>
+      </div>
+
+      <div class="block">
+        <h4>Tools</h4>
+        <ul class="chips">
+          <li>Postman</li><li>Newman</li><li>JavaScript</li><li>REST / JSON</li><li>Node.js</li>
+        </ul>
+      </div>
+
+      <!-- REPOSITORY LINK: paste the URL into href and delete the word hidden. -->
+      <p class="repo"><a href="#" hidden>Repository on GitHub</a></p>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <p class="kicker">03 · Manual testing</p>
+        <h3>Guru99 Bank, manual test cycle</h3>
+        <p class="stack">Test case design · Field validation · Defect reporting · Retest</p>
+      </div>
+
+      <div class="block">
+        <h4>The problem</h4>
+        <p>Guru99 Bank is a demo banking application with no test documentation of its own: thirteen modules behind one login, and nothing written down about what any of them should do. A tester picking it up had no case list, no expected results and no defect log to start from.</p>
+      </div>
+
+      <div class="block">
+        <h4>What I did</h4>
+        <ul class="ticks">
+          <li>Wrote <b>114 documented test cases</b> across thirteen modules, from login and new customer registration through edit and delete customer, the account screens, fund transfer, statements and change password. IDs follow one pattern per module: <code>Login_TC1</code>, <code>NC_TC1</code>, <code>FT_TC1</code>.</li>
+          <li>Covered both directions everywhere: the positive paths, and field-level validation for every field that has rules — required fields, numbers not allowed, special characters not allowed, and a first character that cannot be a space.</li>
+          <li>Gave every case the same fifteen columns: requirement ID, case ID, scenario, title, steps, precondition, test data, expected result, attachments, designer, postcondition, type, status, actual result and bug ID. A failure traces back to a requirement and forward to a defect.</li>
+          <li>Closed the defect log: every bug ID referenced by a test case now has a row, in the full report format with severity, priority, status, steps to reproduce, test data, expected versus actual, and environment.</li>
+          <li>Ran the 80 new cases against the live V4 demo on 21 Dec 2026 with a manager account registered for the run, and put what the page actually showed in the Actual Result column: 51 pass, 21 fail, 8 that could not be run, each one saying why.</li>
+          <li>Added an execution summary: cases per module, pass and fail counts, defects by severity, and the retest outcome on the second build, V2.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4>Outcome</h4>
+        <ul class="metrics">
+          <li><b>114</b><span>test cases, 13 modules</span></li>
+          <li><b>12</b><span>defects logged</span></li>
+          <li><b>106</b><span>cases executed, 31 not run</span></li>
+        </ul>
+        <p>The 34 login and registration cases were run on the first build: seven passed, three failed, and one was recorded without a status. The 80 cases for the other eleven modules were then run on the live V4 demo: 51 passed, 21 failed and 8 could not be run. Most of the failures are the demo itself giving way — Balance Enquiry, Edit Account, Delete Account and Delete Customer answer with an HTTP 500 error, and the fund transfer and statement pages come back empty — so those are logged as defects against the site rather than counted as clean passes.</p>
+      </div>
+
+      <div class="block">
+        <h4>Defects logged</h4>
+        <ol class="defects">
+          <li>A customer name starting with a space returns <b>"Numbers are not allowed"</b> instead of the message the field needs, <b>"First character cannot have space"</b>.</li>
+          <li>A generic <b>"Please fill all fields"</b> alert appears even when every mandatory field is filled.</li>
+          <li>The Home link on the Edit Customer page leads to a <b>404</b> instead of the home page.</li>
+          <li>A failed login shows <b>"User is not valid"</b> instead of <b>"User or password is not valid"</b>.</li>
+          <li>The login page's UI does not match the implemented design.</li>
+          <li>Balance Enquiry answers <b>HTTP 500</b> for every valid account number.</li>
+          <li>Fund Transfer, Mini Statement and Customised Statement return a page with <b>no data at all</b>.</li>
+          <li>Edit Account, Delete Account and Delete Customer answer <b>HTTP 500</b> for a valid record.</li>
+          <li>Edit Customer, Edit Account, Balance Enquiry and Mini Statement show <b>no message</b> when the number does not exist.</li>
+          <li>Fund Transfer accepts an unknown payee and an amount of <b>0</b> with no message.</li>
+          <li>Customised Statement accepts blank dates and a from date later than the to date.</li>
+          <li>Manager pages <b>still open after logout</b>.</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4>Documents</h4>
+        <ul class="docs">
+          <li>
+            <a class="doc-main" href="artefacts/guru99-login-test-cases.pdf" target="_blank" rel="noopener">
+              <span class="doc-name">Login test cases</span>
+              <span class="doc-meta">Login_TC1 to Login_TC7 · 7 cases · PDF, 9 pages</span>
+            </a>
+          </li>
+          <li>
+            <a class="doc-main" href="artefacts/guru99-new-customer-test-cases.pdf" target="_blank" rel="noopener">
+              <span class="doc-name">New customer test cases</span>
+              <span class="doc-meta">NC_TC1 to NC_TC27, with the V2 retest column · 27 cases · PDF, 44 pages</span>
+            </a>
+          </li>
+          <li>
+            <a class="doc-main" href="artefacts/guru99-test-cases-remaining-modules.pdf" target="_blank" rel="noopener">
+              <span class="doc-name">Test cases, the other eleven modules</span>
+              <span class="doc-meta">80 cases, Edit Customer to Logout, with actual results · PDF, 14 pages</span>
+            </a>
+            <a class="doc-alt" href="artefacts/guru99-test-cases-remaining-modules.xlsx">xlsx</a>
+          </li>
+          <li>
+            <a class="doc-main" href="artefacts/guru99-bug-reports.pdf" target="_blank" rel="noopener">
+              <span class="doc-name">Defect report</span>
+              <span class="doc-meta">Gug_001 to Gug_012, full report format · PDF, 1 page</span>
+            </a>
+            <a class="doc-alt" href="artefacts/guru99-bug-reports.xlsx">xlsx</a>
+          </li>
+          <li>
+            <a class="doc-main" href="artefacts/guru99-execution-summary.pdf" target="_blank" rel="noopener">
+              <span class="doc-name">Execution summary</span>
+              <span class="doc-meta">114 cases, 51 pass and 21 fail in the V4 run, defects by severity · PDF, 1 page</span>
+            </a>
+            <a class="doc-alt" href="artefacts/guru99-execution-summary.xlsx">xlsx</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4>Tools</h4>
+        <ul class="chips">
+          <li>Manual testing</li><li>Test case design</li><li>Defect reports</li><li>Requirement traceability</li><li>Retest</li>
+        </ul>
+      </div>
+
+      <!-- REPOSITORY LINK: paste the URL into href and delete the word hidden. -->
+      <p class="repo"><a href="#" hidden>Test artefacts on GitHub</a></p>
+    </article>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2 class="section-title">Skills</h2>
+    <dl class="skill-grid">
+      <div>
+        <dt>Automation</dt>
+        <dd>Selenium WebDriver, Java, TestNG, Maven, Page Object Model, explicit waits, cross-browser and headless runs</dd>
+      </div>
+      <div>
+        <dt>API</dt>
+        <dd>Postman, Newman, REST, JSON and header assertions, request chaining, environment and secret handling</dd>
+      </div>
+      <div>
+        <dt>Manual</dt>
+        <dd>Test planning, test case design, boundary and negative testing, exploratory testing, defect reporting</dd>
+      </div>
+      <div>
+        <dt>Tooling</dt>
+        <dd>Git, GitHub Actions, Jira, SQL, IntelliJ IDEA, Linux command line</dd>
+      </div>
+      <div>
+        <dt>Certification</dt>
+        <dd>ISTQB Certified Tester, Foundation Level (CTFL)</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Contact</h2>
+    <p class="lede">Open to QA roles and freelance testing work. The fastest way to reach me is email.</p>
+    <ul class="contact-list">
+      <li><span>Email</span><a href="mailto:amirahussein156@gmail.com">amirahussein156@gmail.com</a></li>
+      <li><span>Phone</span><a href="tel:+201003507245">0100 350 7245</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/amira-hussein-" rel="me noopener">in/amira-hussein-</a></li>
+      <li><span>Location</span><p>Cairo, Egypt · EET (UTC+2)</p></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>Amira Hussein · <span id="year">2026</span></p>
+  <p class="fine">Built as a single page of HTML and CSS. No frameworks, no tracking.</p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
