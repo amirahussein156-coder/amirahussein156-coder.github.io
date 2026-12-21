@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guru99 Bank manual test cycle · Amira Hussein</title>
+<meta name="description" content="114 documented test cases across thirteen modules, a closed defect log, and the execution summary from running 106 of them.">
+<meta name="author" content="Amira Hussein">
+<meta name="theme-color" content="#eef4f6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Guru99 Bank manual test cycle · Amira Hussein">
+<meta property="og:description" content="114 documented test cases across thirteen modules, a closed defect log, and the execution summary from running 106 of them.">
+<meta property="og:url" content="./">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <nav class="nav" aria-label="Sections">
+    <a class="brand" href="index.html">Amira Hussein</a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <details class="nav-menu">
+      <summary aria-label="Open the section menu"><span class="nav-menu-bar"></span><span class="nav-menu-bar"></span></summary>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="wrap detail-wrap">
+
+    <a class="backlink" href="index.html#work"><svg class="chev back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to projects</a>
+
+    <div class="detail">
+      <div class="detail-main">
+        <p class="kicker">Manual testing &middot; case study</p>
+        <h1>Guru99 Bank manual test cycle</h1>
+        <p class="detail-lede">A demo banking application with thirteen modules and no test documentation of its own. I wrote the case list, ran it against the live demo, logged the defects and retested them on the second build.</p>
+
+        <h2 class="shots-title">Project screenshots</h2>
+        
+        <figure class="shot shot-lead">
+          <img src="shot-guru99-cases.png" alt="New customer test cases from the Guru99 Bank suite, showing case ids, steps, test data and expected results in the fifteen-column format.">
+        </figure>
+        <p class="figcap">New customer test cases, NC_TC1 onward, in the same fifteen-column format as every other module.</p>
+        <figure class="shot">
+          <img src="shot-guru99-bug-reports-1.png" alt="The defect log: every bug id referenced by a test case has a row, with severity, steps to reproduce and expected versus actual." loading="lazy">
+        </figure>
+        <p class="figcap">The defect log: every bug id referenced by a test case has a row, with severity, steps to reproduce and expected versus actual.</p>
+        <figure class="shot">
+          <img src="shot-guru99-execution-summary-1.png" alt="Execution summary: cases per module, pass and fail counts, defects by severity and the retest outcome on V2." loading="lazy">
+        </figure>
+        <p class="figcap">Execution summary: cases per module, pass and fail counts, defects by severity and the retest outcome on V2.</p>
+
+        <section class="detail-sec">
+          <h2>The problem</h2>
+          <p>Guru99 Bank is a demo banking application with no test documentation of its own: thirteen modules behind one login, and nothing written down about what any of them should do. A tester picking it up had no case list, no expected results and no defect log to start from.</p>
+        </section>
+
+        <section class="detail-sec">
+          <h2>What I did</h2>
+          <ul class="bullets"><li>Wrote <b>114 documented test cases</b> across thirteen modules, from login and new customer registration through edit and delete customer, the account screens, fund transfer, statements and change password.</li><li>Covered both directions everywhere: the positive paths, and field-level validation for every field that has rules, including required fields, numbers not allowed, special characters not allowed, and a first character that cannot be a space.</li><li>Gave every case the same fifteen columns, from requirement id and steps through expected result, actual result and bug id, so a failure traces back to a requirement and forward to a defect.</li><li>Closed the defect log: every bug id referenced by a test case has a row, in full report format with severity, priority, status, steps to reproduce, test data, expected versus actual, and environment.</li><li>Ran the cases against the live demo, put what the page actually showed in the Actual Result column, and added an execution summary with the retest outcome on the second build, V2.</li></ul>
+        </section>
+
+        <section class="detail-sec">
+          <h2>Outcome</h2>
+          <p>114 test cases across 13 modules, 106 executed, 12 defects logged. The 34 login and registration cases were run on the first build; the 80 cases for the other eleven modules were run on the live V4 demo: 51 passed, 21 failed and 8 could not be run, each one saying why.</p>
+        </section>
+
+        <section class="detail-sec">
+          <h2>Defects found</h2>
+          <ul class="bullets"><li>A customer name starting with a space returns "Numbers are not allowed" instead of "First character cannot have space".</li><li>The Home link on the Edit Customer page leads to a 404 instead of the home page.</li><li>Balance Enquiry answers HTTP 500 for every valid account number; Edit Account, Delete Account and Delete Customer answer 500 for a valid record.</li><li>Manager pages still open after logout.</li></ul>
+        </section>
+        
+        <section class="detail-sec">
+          <h2>Documents</h2>
+          <ul class="doclist"><li><a class="doc" href="artefacts/guru99-login-test-cases.pdf"><span class="doc-name">Login test cases</span><span class="doc-meta">Login_TC1 to Login_TC7, 7 cases, PDF, 9 pages</span></a></li><li><a class="doc" href="artefacts/guru99-new-customer-test-cases.pdf"><span class="doc-name">New customer test cases</span><span class="doc-meta">NC_TC1 to NC_TC27, with the V2 retest column, 27 cases, PDF, 44 pages</span></a></li><li><a class="doc" href="artefacts/guru99-test-cases-remaining-modules.pdf"><span class="doc-name">Test cases, the other eleven modules</span><span class="doc-meta">80 cases, Edit Customer to Logout, with actual results, PDF, 14 pages</span></a> <a class="doc-x" href="artefacts/guru99-test-cases-remaining-modules.xlsx">xlsx</a></li><li><a class="doc" href="artefacts/guru99-bug-reports.pdf"><span class="doc-name">Defect report</span><span class="doc-meta">Gug_001 to Gug_012, full report format, PDF, 1 page</span></a> <a class="doc-x" href="artefacts/guru99-bug-reports.xlsx">xlsx</a></li><li><a class="doc" href="artefacts/guru99-execution-summary.pdf"><span class="doc-name">Execution summary</span><span class="doc-meta">114 cases, 51 pass and 21 fail in the V4 run, defects by severity, PDF, 1 page</span></a> <a class="doc-x" href="artefacts/guru99-execution-summary.xlsx">xlsx</a></li></ul>
+        </section>
+      </div>
+
+      <aside class="side" aria-label="Project details">
+        <div class="side-card">
+          <h2>Project links</h2>
+          <span class="btn btn-block btn-off" aria-disabled="true">No public repository</span><p class="side-note">This project has no public repo. The test artefacts below are the evidence.</p>
+        </div>
+        <div class="side-card">
+          <h2>Skills &amp; tools</h2>
+          <p class="side-label">Skills</p>
+          <ul class="chips"><li class="chip">Manual testing</li><li class="chip">Test case design</li><li class="chip">Boundary and negative testing</li><li class="chip">Defect reporting</li><li class="chip">Requirement traceability</li><li class="chip">Retest</li></ul>
+          <p class="side-label">Tools</p>
+          <ul class="chips"><li class="chip chip-tool">Excel</li><li class="chip chip-tool">PDF test artefacts</li><li class="chip chip-tool">Defect report format</li></ul>
+        </div>
+        <div class="side-card">
+          <h2>Project overview</h2>
+          <ul class="overview"><li><b>114</b> test cases</li><li><b>13</b> modules</li><li><b>106</b> cases executed</li><li><b>12</b> defects logged</li></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Amira Hussein &middot; No frameworks, no tracking</p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
