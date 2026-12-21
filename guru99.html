@@ -86,7 +86,7 @@
           <ul class="bullets"><li>A customer name starting with a space returns "Numbers are not allowed" instead of "First character cannot have space".</li><li>The Home link on the Edit Customer page leads to a 404 instead of the home page.</li><li>Balance Enquiry answers HTTP 500 for every valid account number; Edit Account, Delete Account and Delete Customer answer 500 for a valid record.</li><li>Manager pages still open after logout.</li></ul>
         </section>
         
-        <section class="detail-sec">
+        <section class="detail-sec" id="documents">
           <h2>Documents</h2>
           <ul class="doclist"><li><a class="doc" href="artefacts/guru99-login-test-cases.pdf"><span class="doc-name">Login test cases</span><span class="doc-meta">Login_TC1 to Login_TC7, 7 cases, PDF, 9 pages</span></a></li><li><a class="doc" href="artefacts/guru99-new-customer-test-cases.pdf"><span class="doc-name">New customer test cases</span><span class="doc-meta">NC_TC1 to NC_TC27, with the V2 retest column, 27 cases, PDF, 44 pages</span></a></li><li><a class="doc" href="artefacts/guru99-test-cases-remaining-modules.pdf"><span class="doc-name">Test cases, the other eleven modules</span><span class="doc-meta">80 cases, Edit Customer to Logout, with actual results, PDF, 14 pages</span></a> <a class="doc-x" href="artefacts/guru99-test-cases-remaining-modules.xlsx">xlsx</a></li><li><a class="doc" href="artefacts/guru99-bug-reports.pdf"><span class="doc-name">Defect report</span><span class="doc-meta">Gug_001 to Gug_012, full report format, PDF, 1 page</span></a> <a class="doc-x" href="artefacts/guru99-bug-reports.xlsx">xlsx</a></li><li><a class="doc" href="artefacts/guru99-execution-summary.pdf"><span class="doc-name">Execution summary</span><span class="doc-meta">114 cases, 51 pass and 21 fail in the V4 run, defects by severity, PDF, 1 page</span></a> <a class="doc-x" href="artefacts/guru99-execution-summary.xlsx">xlsx</a></li></ul>
         </section>
@@ -95,7 +95,7 @@
       <aside class="side" aria-label="Project details">
         <div class="side-card">
           <h2>Project links</h2>
-          <span class="btn btn-block btn-off" aria-disabled="true">No public repository</span><p class="side-note">This project has no public repo. The test artefacts below are the evidence.</p>
+          <a class="btn btn-block" href="#documents">View the test documents<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><p class="side-note">There is no public repository for this project. The test cases, execution summary and defect report below are the evidence.</p>
         </div>
         <div class="side-card">
           <h2>Skills &amp; tools</h2>
