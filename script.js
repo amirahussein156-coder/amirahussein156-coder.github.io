@@ -19,6 +19,14 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     for (var j = 0; j < targets.length; j++) io.observe(targets[j]);
+
+    // Fail safe: nothing stays hidden. Link previews, screenshot tools and any
+    // browser where the observer never fires still get the full page.
+    var revealAll = function () {
+      for (var k = 0; k < targets.length; k++) targets[k].classList.add('in');
+    };
+    window.setTimeout(revealAll, 900);
+    window.addEventListener('beforeprint', revealAll);
   }
 
   // Close the phone menu after a jump.
