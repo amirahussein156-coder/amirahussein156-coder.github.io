@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ParaBank test suite · Amira Hussein</title>
-<meta name="description" content="A Maven and TestNG suite that actually runs: 18 Selenium tests over six areas, with page objects, explicit waits and a report that reflects the run.">
+<title>ParaBank Automation · Amira Hussein</title>
+<meta name="description" content="A rebuilt Maven, TestNG and Selenium 4 UI suite: 18 tests across six areas, green in under a minute, and three real defects found in the demo app.">
 <meta name="author" content="Amira Hussein">
 <meta name="theme-color" content="#eef4f6">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ParaBank test suite · Amira Hussein">
-<meta property="og:description" content="A Maven and TestNG suite that actually runs: 18 Selenium tests over six areas, with page objects, explicit waits and a report that reflects the run.">
+<meta property="og:title" content="ParaBank Automation · Amira Hussein">
+<meta property="og:description" content="A rebuilt Maven, TestNG and Selenium 4 UI suite: 18 tests across six areas, green in under a minute, and three real defects found in the demo app.">
 <meta property="og:url" content="./">
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,8 +48,8 @@
     <div class="detail">
       <div class="detail-main">
         <p class="kicker">UI automation &middot; case study</p>
-        <h1>ParaBank test suite</h1>
-        <p class="detail-lede">A banking demo with a test suite that had never really run. I fixed the build wiring first, then rebuilt the suite around it: 18 Selenium tests across six areas, a page-object layer, explicit waits and an ExtentReports listener driven by the real test outcome.</p>
+        <h1>ParaBank Automation</h1>
+        <p class="detail-lede">Rebuilding a UI suite that reported green while running nothing.</p>
 
         <h2 class="shots-title">Project screenshots</h2>
         
@@ -62,28 +62,28 @@
         </figure>
         <p class="figcap">The application under test: the ParaBank accounts overview, one of the six areas the suite covers.</p>
         <figure class="shot">
-          <img src="shot-parabank-console.png" alt="mvn test on the command line: BUILD SUCCESS with eighteen tests executed, not an empty run." loading="lazy">
+          <img src="shot-parabank-console.png" alt="A run on the command line: BUILD SUCCESS with eighteen tests executed, not an empty run." loading="lazy">
         </figure>
-        <p class="figcap">mvn test on the command line: BUILD SUCCESS with eighteen tests executed, not an empty run.</p>
+        <p class="figcap">A run on the command line: BUILD SUCCESS with eighteen tests executed, not an empty run.</p>
 
         <section class="detail-sec">
           <h2>The problem</h2>
-          <p>The repository looked finished. It was not: <code>mvn test</code> ended in <code>BUILD SUCCESS</code> with <code>Tests run: 0</code>, and the report committed to the repo showed two failures. A green build that never runs a test is worse than a red one, because nobody looks at it again.</p>
+          <p>The project was a Selenium suite for ParaBank, the public demo banking app. It looked finished: page classes, a config file, a test report committed into the repo. It was not running. <code>mvn test</code> ended in <code>BUILD SUCCESS</code> and "Tests run: 0", because the test classes were named <code>T01_Register</code> and <code>T02_Login</code>, which match none of Surefire default patterns, and the suite file they were meant to run from was referenced by nothing. The committed report showed two failures, so the repo advertised a red suite and a green build at once.</p>
         </section>
 
         <section class="detail-sec">
-          <h2>What I did</h2>
-          <ul class="bullets"><li>Fixed the Maven and TestNG wiring so the build executes the suite instead of passing on an empty run.</li><li>Built a page-object layer, seven page objects and a shared <code>BasePage</code>, so locators and page steps live in one place each.</li><li>Replaced fixed sleeps with explicit waits, and generated test data per run so repeated runs do not trip over leftover records.</li><li>Wired an ExtentReports listener to the real test outcome, so the report says what happened in this run rather than what the last run left behind.</li><li>Added a GitHub Actions workflow that runs the suite headless on every push.</li></ul>
+          <h2>What I built</h2>
+          <p>I rebuilt the suite rather than patching around it: Maven and TestNG with Surefire bound to a suite file, a DriverFactory that builds a headless Chrome from a properties file, seven page objects on a BasePage that owns the waits, an ExtentReports listener registered in the suite, a test data factory, and a GitHub Actions workflow.</p><h3 class="sub">Decisions worth explaining</h3><ul class="bullets"><li>Explicit waits in BasePage instead of the original implicit wait plus sleeps, so a timeout names the condition it was waiting for.</li><li>Test data generated per run. Registration used a hardcoded username, so it passed once and failed on every rerun.</li><li>The listener records the real outcome. Before, it was attached to nothing, so the report stayed empty while the build looked green.</li><li>Assertions stay in the tests, not the page objects, so a page can serve a passing and a failing test.</li><li>The accounts overview checks that the total row equals the sum of the balances, not just that a table rendered.</li></ul>
         </section>
 
         <section class="detail-sec">
           <h2>Outcome</h2>
-          <p>18 tests across 6 classes, 52 to 58 seconds for a full run, six areas covered: login, registration, accounts overview, transfers, bill pay and transaction search. Green on repeated runs, with the HTML report written to <code>target/reports/</code> on every execution.</p>
+          <p>18 tests, 0 failures, 52 to 58 seconds per run, green across repeated runs and from a clean checkout. Coverage: login, registration, accounts overview, transfers, bill pay, transaction search.</p>
         </section>
 
         <section class="detail-sec">
           <h2>Defects found</h2>
-          <ul class="bullets"><li>A transfer submitted with an empty amount returns the application internal error page instead of the field-level validation message that already exists in the markup.</li><li>After logging out, a request for <code>overview.htm</code> serves an error page instead of redirecting to the login screen.</li><li>Registration posted with the required fields empty returns the error page instead of validation on the fields.</li></ul>
+          <ul class="bullets"><li>A transfer with an empty amount returns the application internal error page instead of the field-level validation message that already exists in the markup.</li><li>After logout, a request for <code>overview.htm</code> serves an error page instead of redirecting to login.</li><li>A registration posted with required fields empty returns the error page instead of validation.</li></ul>
         </section>
         
       </div>
@@ -98,11 +98,11 @@
           <p class="side-label">Skills</p>
           <ul class="chips"><li class="chip">Test automation</li><li class="chip">Page object model</li><li class="chip">Explicit waits</li><li class="chip">Test data design</li></ul>
           <p class="side-label">Tools</p>
-          <ul class="chips"><li class="chip chip-tool">Java 21</li><li class="chip chip-tool">Selenium 4</li><li class="chip chip-tool">TestNG</li><li class="chip chip-tool">Maven</li><li class="chip chip-tool">ExtentReports</li><li class="chip chip-tool">GitHub Actions</li><li class="chip chip-tool">Git</li></ul>
+          <ul class="chips"><li class="chip chip-tool">Java 21</li><li class="chip chip-tool">Selenium 4.25</li><li class="chip chip-tool">TestNG</li><li class="chip chip-tool">Maven</li><li class="chip chip-tool">ExtentReports 5</li><li class="chip chip-tool">GitHub Actions</li><li class="chip chip-tool">Git</li></ul>
         </div>
         <div class="side-card">
           <h2>Project overview</h2>
-          <ul class="overview"><li><b>18</b> tests</li><li><b>6</b> classes</li><li><b>52–58s</b> per full run</li><li><b>3</b> defects found</li></ul>
+          <ul class="overview"><li><b>18</b> tests</li><li><b>0</b> failures</li><li><b>52–58s</b> per full run</li><li><b>3</b> defects found</li></ul>
         </div>
       </aside>
     </div>
