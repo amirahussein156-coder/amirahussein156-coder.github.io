@@ -1008,11 +1008,12 @@ section[id] { scroll-margin-top: 92px; }
 .cc img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .cc-api { width: 44%; aspect-ratio: 4 / 3; right: 0; top: 0; transform: rotate(6deg); z-index: 3; }
 .cc-report { width: 64%; aspect-ratio: 4 / 3; left: 0; top: 10%; transform: rotate(-7deg); z-index: 2; }
-.cc-cases { width: 58%; aspect-ratio: 5 / 2.1; left: 1%; top: 53%; transform: rotate(-4deg); z-index: 4; }
+.cc-cases { width: 64%; aspect-ratio: 5 / 1.62; left: -1%; top: 56%; transform: rotate(-5deg); z-index: 4; }
+.cc-cases img { object-position: left center; }
 .cc-code {
-  width: 56%;
-  right: -1%;
-  bottom: 0;
+  width: 54%;
+  right: -2%;
+  bottom: -2%;
   min-height: 228px;
   z-index: 5;
   transform: rotate(6deg);
