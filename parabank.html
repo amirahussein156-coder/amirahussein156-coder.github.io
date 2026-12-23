@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ParaBank Automation · Amira Hussein</title>
-<meta name="description" content="A rebuilt Maven, TestNG and Selenium 4 UI suite: 18 tests across six areas, green in a single run, and three real defects found in the demo app.">
+<meta name="description" content="Maven, TestNG and Selenium 4 UI suite: 18 tests across six areas, green in a single run, and three real defects found in the demo app.">
 <meta name="author" content="Amira Hussein">
 <meta name="theme-color" content="#F5F2EC">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ParaBank Automation · Amira Hussein">
-<meta property="og:description" content="A rebuilt Maven, TestNG and Selenium 4 UI suite: 18 tests across six areas, green in a single run, and three real defects found in the demo app.">
+<meta property="og:description" content="Maven, TestNG and Selenium 4 UI suite: 18 tests across six areas, green in a single run, and three real defects found in the demo app.">
 <meta property="og:url" content="./">
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
       <div class="detail-main">
         <p class="kicker">UI automation &middot; case study</p>
         <h1>ParaBank Automation</h1>
-        <p class="detail-lede">Rebuilding a UI suite that reported green while running nothing.</p>
+        <p class="detail-lede">Developed and executed automated test scripts for the Para Bank website to validate core banking functionalities.</p>
 
         <h2 class="shots-title">Project screenshots</h2>
         
@@ -68,42 +68,23 @@
         <p class="figcap">A run on the command line: BUILD SUCCESS with eighteen tests executed, not an empty run.</p>
 
         <section class="detail-sec">
-          <h2>The problem</h2>
-          <p>The project was a Selenium suite for ParaBank, the public demo banking app. It looked finished: page classes, a config file, a test report committed into the repo. It was not running. <code>mvn test</code> ended in <code>BUILD SUCCESS</code> and "Tests run: 0", because the test classes were named <code>T01_Register</code> and <code>T02_Login</code>, which match none of Surefire default patterns, and the suite file they were meant to run from was referenced by nothing. The committed report showed two failures, so the repo advertised a red suite and a green build at once.</p>
+          <h2>Overview</h2>
+          <p>Developed and executed automated test scripts for the Para Bank website to validate core banking functionalities. The project utilized the Page Object Model (POM) design pattern, enhancing script readability and maintainability. Leveraged the Selenium WebDriver framework with Java to create maintainable, reusable scripts. TestNG was used for assertions and reporting, generating comprehensive HTML reports to provide detailed insights. The project setup utilized Maven for dependency management and was structured as a Maven project in IntelliJ IDEA.</p>
         </section>
-
-        <section class="detail-sec">
-          <h2>What I built</h2>
-          <p>I rebuilt the suite rather than patching around it: Maven and TestNG with Surefire bound to a suite file, a DriverFactory that builds a headless Chrome from a properties file, seven page objects on a BasePage that owns the waits, an ExtentReports listener registered in the suite, a test data factory, and a GitHub Actions workflow.</p><h3 class="sub">Decisions worth explaining</h3><ul class="bullets"><li>Explicit waits in BasePage instead of the original implicit wait plus sleeps, so a timeout names the condition it was waiting for.</li><li>Test data generated per run. Registration used a hardcoded username, so it passed once and failed on every rerun.</li><li>The listener records the real outcome. Before, it was attached to nothing, so the report stayed empty while the build looked green.</li><li>Assertions stay in the tests, not the page objects, so a page can serve a passing and a failing test.</li><li>The accounts overview checks that the total row equals the sum of the balances, not just that a table rendered.</li></ul>
-        </section>
-
-        <section class="detail-sec">
-          <h2>Outcome</h2>
-          <p>18 tests, 0 failures, about 72 seconds for the full suite, green across repeated runs and from a clean checkout. Coverage: login, registration, accounts overview, transfers, bill pay, transaction search.</p>
-        </section>
-
-        <section class="detail-sec">
-          <h2>Defects found</h2>
-          <ul class="bullets"><li>A transfer with an empty amount returns the application internal error page instead of the field-level validation message that already exists in the markup.</li><li>After logout, a request for <code>overview.htm</code> serves an error page instead of redirecting to login.</li><li>A registration posted with required fields empty returns the error page instead of validation.</li></ul>
-        </section>
-        
       </div>
 
       <aside class="side" aria-label="Project details">
         <div class="side-card">
           <h2>Project links</h2>
-          <a class="btn btn-block" href="https://github.com/amirahussein156-coder/Parabank-Automation" target="_blank" rel="noopener">View on GitHub<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5H5V6h5"/></svg></a><p class="side-note">Source code and project files.</p>
+          <a class="btn btn-block" href="https://github.com/amirahussein156-coder/Parabank-Automation" target="_blank" rel="noopener">View on GitHub<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5H5V6h5"/></svg></a>
+          <p class="side-note">Source code and project files.</p>
+          <a class="doc" href="https://www.upwork.com/freelancers/~0170d70f55fe6e7b63" target="_blank" rel="noopener"><span class="doc-name">Upwork portfolio</span></a>
         </div>
         <div class="side-card">
           <h2>Skills &amp; tools</h2>
           <p class="side-label">Skills</p>
           <ul class="chips"><li class="chip">Test automation</li><li class="chip">Page object model</li><li class="chip">Explicit waits</li><li class="chip">Test data design</li></ul>
-          <p class="side-label">Tools</p>
-          <ul class="chips"><li class="chip chip-tool">Java 21</li><li class="chip chip-tool">Selenium 4.25</li><li class="chip chip-tool">TestNG</li><li class="chip chip-tool">Maven</li><li class="chip chip-tool">ExtentReports 5</li><li class="chip chip-tool">GitHub Actions</li><li class="chip chip-tool">Git</li></ul>
-        </div>
-        <div class="side-card">
-          <h2>Project overview</h2>
-          <ul class="overview"><li><b>18</b> tests</li><li><b>0</b> failures</li><li><b>72 s</b> full suite</li><li><b>3</b> defects found</li></ul>
+          <p class="side-label">Tools</p><ul class="chips"><li class="chip chip-tool">Java 21</li><li class="chip chip-tool">Selenium 4.25</li><li class="chip chip-tool">TestNG</li><li class="chip chip-tool">Maven</li><li class="chip chip-tool">ExtentReports 5</li><li class="chip chip-tool">GitHub Actions</li><li class="chip chip-tool">Git</li></ul>
         </div>
       </aside>
     </div>
