@@ -1077,3 +1077,17 @@ section[id] { scroll-margin-top: 92px; }
 
 /* rounder surfaces, to match the reference's softness */
 .card, .pcard, .side-card, .detail-sec, .shot { border-radius: 22px; }
+
+/* ---------- ISTQB certificate link ---------- */
+.cert-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(71, 29, 83, 0.32);
+  transition: border-color .18s ease, color .18s ease;
+}
+.cert-link:hover, .cert-link:focus-visible { color: var(--purple-deep); border-bottom-color: var(--purple); }
+.cert-link .ext {
+  width: 11px; height: 11px; margin-left: 3px; vertical-align: -1px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.cert-line .cert-link { border-bottom-color: rgba(71, 29, 83, 0.28); }
