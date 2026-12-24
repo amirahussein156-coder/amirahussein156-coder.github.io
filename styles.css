@@ -1091,3 +1091,7 @@ section[id] { scroll-margin-top: 92px; }
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 .cert-line .cert-link { border-bottom-color: rgba(71, 29, 83, 0.28); }
+
+/* ---------- Skill chip icons ---------- */
+.chips li { display: inline-flex; align-items: center; gap: 6px; }
+.chip-ico { width: 13px; height: 13px; flex: none; display: block; color: var(--purple); }
